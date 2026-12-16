@@ -15,8 +15,8 @@ Use it for price tracking, review and reputation monitoring, local market resear
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Ticketmaster Event API](#ticketmaster-event-api) | `/v2/ticketmaster/event` | 1 | Fetch one Ticketmaster event from a slugged event URL. The slug is searched and the matching event id is returned with the venue address. |
-| [Ticketmaster Search API](#ticketmaster-search-api) | `/v2/ticketmaster/search` | 1 | Search Ticketmaster events by keyword. Returns event cards, including Ticketweb partner rows, and pagination. |
+| [Ticketmaster Event API](#ticketmaster-event-api) | `/v2/ticketmaster/event` | 100 | Fetch one Ticketmaster event from a slugged event URL. The slug is searched and the matching event id is returned with the venue address. |
+| [Ticketmaster Search API](#ticketmaster-search-api) | `/v2/ticketmaster/search` | 100 | Search Ticketmaster events by keyword. Returns event cards, including Ticketweb partner rows, and pagination. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Fetch one Ticketmaster event from a slugged event URL. The slug is searched and the matching event id is returned with the venue address.
 
-`GET | POST https://api.piloterr.com/v2/ticketmaster/event` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/ticketmaster/event` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -207,7 +207,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Search Ticketmaster events by keyword. Returns event cards, including Ticketweb partner rows, and pagination.
 
-`GET | POST https://api.piloterr.com/v2/ticketmaster/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/ticketmaster/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -413,7 +413,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/ticketmaster/event` **1**, `/v2/ticketmaster/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/ticketmaster/event` **100**, `/v2/ticketmaster/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Ticketmaster API return?
 
