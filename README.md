@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Ticketmaster Scraper API by Piloterr – scrape Ticketmaster data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ticketmaster-scraper"><img src="images/banner.png" alt="Ticketmaster Scraper API by Piloterr – scrape Ticketmaster data as JSON" width="100%"></a>
 </p>
 
 # Ticketmaster Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=ticketmaster-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Ticketmaster Scraper API** lets you extract public data from Ticketmaster as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Ticketmaster Event API** — Fetch one Ticketmaster event from a slugged event URL.
-- **Ticketmaster Search API** — Search Ticketmaster events by keyword.
+- **Ticketmaster Event API** — Get one Ticketmaster event from its URL: dates, venue address and coordinates, artists, presales and sale status, to enrich an events database.
+- **Ticketmaster Search API** — Search Ticketmaster events by keyword and get dates, venues, artists and sale status, 20 per page, for event monitoring and ticketing research.
 
 Use it for price tracking, review and reputation monitoring, local market research or logistics tracking.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Ticketmaster Event API](#ticketmaster-event-api) | `/v2/ticketmaster/event` | 100 | Fetch one Ticketmaster event from a slugged event URL. The slug is searched and the matching event id is returned with the venue address. |
-| [Ticketmaster Search API](#ticketmaster-search-api) | `/v2/ticketmaster/search` | 100 | Search Ticketmaster events by keyword. Returns event cards, including Ticketweb partner rows, and pagination. |
+| [Ticketmaster Event API](#ticketmaster-event-api) | `/v2/ticketmaster/event` | 100 | Get one Ticketmaster event from its URL |
+| [Ticketmaster Search API](#ticketmaster-search-api) | `/v2/ticketmaster/search` | 100 | Search Ticketmaster events by keyword and get dates, venues, artists and sale status, 20 per page, for event monitoring and ticketing research. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for price tracking, review and reputation monitoring, local market resear
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=ticketmaster-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Ticketmaster Event API
 
-Fetch one Ticketmaster event from a slugged event URL. The slug is searched and the matching event id is returned with the venue address.
+Get one Ticketmaster event from its URL: dates, venue address and coordinates, artists, presales and sale status, to enrich an events database.
 
 `GET | POST https://api.piloterr.com/v2/ticketmaster/event` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Fetch one Ticketmaster event from a slugged event URL. The slug is searched and 
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Required. Slugged event URL, example https://www.ticketmaster.com/suns-vs-jazz-kids-day-phoenix-arizona-01-24-2027/event/19006507A7257EEA. A short /event/{discoveryId} link has no slug and cannot be resolved. |
+| `query` | string | ✅ | Event URL with its title words, /title-words/event/id, such as a url returned by Ticketmaster Search. Short /event/id links usually answer 404. |
 
 ### Python example
 
@@ -177,35 +177,35 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `tba` | boolean |  |
-| `url` | string |  |
-| `image` | string |  |
-| `title` | string |  |
-| `artists` | string[] |  |
-| `latitude` | number |  |
-| `presales` | any[] |  |
-| `sold_out` | boolean |  |
-| `timezone` | string |  |
-| `cancelled` | boolean |  |
-| `longitude` | number |  |
-| `postponed` | boolean |  |
-| `venue_url` | string |  |
-| `start_date` | string |  |
-| `venue_city` | string |  |
-| `venue_name` | string |  |
-| `onsale_date` | string |  |
-| `postal_code` | string |  |
-| `rescheduled` | boolean |  |
-| `seatmap_url` | string |  |
-| `venue_state` | string |  |
-| `discovery_id` | string |  |
-| `venue_address` | string |  |
-| `venue_country` | string |  |
+| `id` | string | Event identifier, the last part of the URL. |
+| `tba` | boolean | Whether the date is still to be announced. |
+| `url` | string | Event page URL. |
+| `image` | string | URL of an artist image. |
+| `title` | string | Event name. |
+| `artists` | string[] | Names of the artists or teams. |
+| `latitude` | number | Latitude of the venue. |
+| `presales` | any[] | Presale windows with name, start and end. Can be empty. |
+| `sold_out` | boolean | Whether the event is sold out. |
+| `timezone` | string | IANA time zone of the event. |
+| `cancelled` | boolean | Whether the event is cancelled. |
+| `longitude` | number | Longitude of the venue. |
+| `postponed` | boolean | Whether the event is postponed. |
+| `venue_url` | string | Venue page on Ticketmaster. |
+| `start_date` | string | Start date and time, UTC. |
+| `venue_city` | string | City of the venue. |
+| `venue_name` | string | Name of the venue. |
+| `onsale_date` | string | Opening of ticket sales, UTC. |
+| `postal_code` | string | Postal code of the venue. |
+| `rescheduled` | boolean | Whether the event has a new date. |
+| `seatmap_url` | string | URL of a static seat map image. |
+| `venue_state` | string | State or province code of the venue. |
+| `discovery_id` | string | Second identifier of the event in Ticketmaster discovery data. |
+| `venue_address` | string | Street address of the venue. |
+| `venue_country` | string | Country code of the venue. |
 
 ## Ticketmaster Search API
 
-Search Ticketmaster events by keyword. Returns event cards, including Ticketweb partner rows, and pagination.
+Search Ticketmaster events by keyword and get dates, venues, artists and sale status, 20 per page, for event monitoring and ticketing research.
 
 `GET | POST https://api.piloterr.com/v2/ticketmaster/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -213,8 +213,8 @@ Search Ticketmaster events by keyword. Returns event cards, including Ticketweb 
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Required. Keyword, example jazz, or a ticketmaster.com search URL such as https://www.ticketmaster.com/search?q=jazz. An event URL is rejected. |
-| `page` | number | — | Optional. Page number starting at 1. Example: 2. Defaults to 1. On ticketmaster.com the page query is zero-based, so API page 2 is page=1 on the site. |
+| `query` | string | ✅ | Keyword, or a ticketmaster.com search URL. An event URL is rejected. |
+| `page` | number | — | Page number starting at 1, 20 events per page. Defaults to 1. |
 
 ### Python example
 
@@ -345,7 +345,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Event cards: id, title, url, start and on-sale dates, timezone, venue, artists, image, status flags and status codes. |
 | `results[].id` | string |  |
 | `results[].tba` | boolean |  |
 | `results[].url` | string |  |
@@ -366,7 +366,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].ticketing_status` | string |  |
 | `results[].event_change_status` | string |  |
 | `results[].limited_availability` | boolean |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (20), total_results, total_pages and next, the ticketmaster.com search URL of the following page or null. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -398,7 +398,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Ticketmaster plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Ticketmaster plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=ticketmaster-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -414,7 +414,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/ticketmaster/event` **100**, `/v2/ticketmaster/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/ticketmaster/event` **100**, `/v2/ticketmaster/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=ticketmaster-scraper) for plans.
 
 ### What data does the Ticketmaster API return?
 
@@ -457,20 +457,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=ticketmaster-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=ticketmaster-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ticketmaster-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ticketmaster-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Ticketmaster is a trademark of its respective owner. This repository is not affiliated with or endorsed by Ticketmaster. Examples are released under the MIT license.</sub>
